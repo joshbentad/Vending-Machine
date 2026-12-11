@@ -66,6 +66,10 @@ When the balance reaches or exceeds 25 cents, the FSM asserts the `dispense` sig
 
 The machine waits for the `item_taken` signal before returning to its initial state and accepting coins for another purchase.
 
+
+<img width="1430" height="1134" alt="image" src="https://github.com/user-attachments/assets/3d1b4edd-2ea5-44b5-a82c-2088308edc89" />
+
+
 ### Possible Balance States
 
 | State | Amount Inserted |
@@ -134,4 +138,96 @@ The `button.v` module can be used to synchronize and debounce the pushbutton inp
 
 The seven-segment display driver developed in Lab 5 can be reused to display the current status of the vending machine.
 
-The display is used to
+The display is used to show two values:
+
+- The total amount of money inserted into the vending machine.
+- The amount of change due when the total amount inserted exceeds 25 cents.
+
+The numerical values can be converted from binary to binary-coded decimal using the `bin2bcd.v` module before being passed into the seven-segment display driver.
+
+---
+
+## Example Vending Machine Operations
+
+### Example 1 – Exact Payment
+
+| Action | Total Inserted | Change Due | Dispense |
+|---|---:|---:|---:|
+| Initial state | 0 | 0 | 0 |
+| Insert nickel | 5 | 0 | 0 |
+| Insert dime | 15 | 0 | 0 |
+| Insert dime | 25 | 0 | 1 |
+| Item taken | 0 | 0 | 0 |
+
+In this example, the user inserts exactly 25 cents. The vending machine dispenses the item without returning any change.
+
+### Example 2 – Payment with Change
+
+| Action | Total Inserted | Change Due | Dispense |
+|---|---:|---:|---:|
+| Initial state | 0 | 0 | 0 |
+| Insert dime | 10 | 0 | 0 |
+| Insert quarter | 35 | 10 | 1 |
+| Item taken | 0 | 0 | 0 |
+
+In this example, the user inserts a total of 35 cents. The vending machine dispenses the item and asserts the `r10` output to return one dime.
+
+### Example 3 – Maximum Change
+
+| Action | Total Inserted | Change Due | Dispense |
+|---|---:|---:|---:|
+| Initial state | 0 | 0 | 0 |
+| Insert dime | 10 | 0 | 0 |
+| Insert dime | 20 | 0 | 0 |
+| Insert quarter | 45 | 20 | 1 |
+| Item taken | 0 | 0 | 0 |
+
+In this example, the user inserts a total of 45 cents. The vending machine dispenses the item and asserts the `r20` output to return two dimes.
+
+---
+
+## Testbench and Simulation
+
+### Vending Machine FSM Simulation
+
+The testbench is used to verify the functionality of the vending machine controller before implementing the design on the FPGA board.
+
+The expected functionality includes:
+
+- Correct detection of nickel, dime, and quarter inputs.
+- Correct accumulation of the total amount inserted.
+- Correct state transitions based on coin insertion.
+- No item dispensed when the total is less than 25 cents.
+- Correct item dispensing when sufficient money is inserted.
+- Correct calculation of change.
+- Correct assertion of the `r5`, `r10`, and `r20` output signals.
+- Correct handling of the `item_taken` signal.
+- Returning to the initial state after a completed purchase.
+- Correct reset functionality.
+
+<img width="478" height="209" alt="image" src="https://github.com/user-attachments/assets/a9e665c8-d8b6-478a-8d8d-26b4e4ebefab" />
+
+
+### Complete System Simulation
+
+The complete system simulation verifies the interaction between the vending machine controller, pushbutton inputs, change output signals, and seven-segment display driver.
+
+The expected functionality includes:
+
+- Correct display of the total amount inserted.
+- Correct display of the amount of change due.
+- Correct activation of the change indicator LEDs.
+- Correct operation of consecutive purchases.
+- Correct reset of the vending machine.
+
+*Insert complete system simulation screenshot here.*
+
+---
+
+## Conclusion
+
+This lab demonstrates the design and implementation of a vending machine controller using Verilog and an FPGA board. The finite state machine is used to monitor coin insertion, determine when an item should be dispensed, and calculate the appropriate amount of change.
+
+The system integrates finite state machines, sequential logic, pushbutton conditioning, LEDs, and seven-segment display drivers to create a practical digital control system.
+
+Through this lab, the concepts of state transitions, input processing, output generation, and synchronous digital design are further reinforced. The vending machine demonstrates how finite state machines can be used to implement real-world automated systems.
