@@ -208,22 +208,6 @@ The expected functionality includes:
 <img width="478" height="209" alt="image" src="https://github.com/user-attachments/assets/a9e665c8-d8b6-478a-8d8d-26b4e4ebefab" />
 
 
-### Complete System Simulation
-
-The complete system simulation verifies the interaction between the vending machine controller, pushbutton inputs, change output signals, and seven-segment display driver.
-
-The expected functionality includes:
-
-- Correct display of the total amount inserted.
-- Correct display of the amount of change due.
-- Correct activation of the change indicator LEDs.
-- Correct operation of consecutive purchases.
-- Correct reset of the vending machine.
-
-*Insert complete system simulation screenshot here.*
-
----
-
 ## Conclusion
 
 This lab demonstrates the design and implementation of a vending machine controller using Verilog and an FPGA board. The finite state machine is used to monitor coin insertion, determine when an item should be dispensed, and calculate the appropriate amount of change.
